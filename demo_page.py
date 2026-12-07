@@ -111,9 +111,9 @@ with st.form("ask_form"):
     submitted = st.form_submit_button("Ask", type="primary")
 
 payload = build_payload(question, model, force_bad)
-
+base_url = st.sidebar.text_input("API base URL", "https://aie-xiu3.onrender.com")
 st.markdown("### Request")
-st.code(render_curl(base_url, payload), language="bash")
+st.code(render_curl( base_url , payload), language="bash")
 
 col1, col2 = st.columns(2)
 with col1:
