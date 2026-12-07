@@ -10,8 +10,8 @@ import os
 import httpx
 import streamlit as st
 
-WORKDIR_CMD = "ai-engineering-bootcamp-v2/week-1v2"
-DEFAULT_API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000")
+WORKDIR_CMD = "/"
+DEFAULT_API_BASE_URL = os.environ.get("API_BASE_URL", "https://aie-xiu3.onrender.com")
 MODELS = ["gpt-4o-mini", "gpt-4o", "o3-mini"]
 
 
@@ -96,8 +96,6 @@ st.title("Week 1 v2: Minimal `/ask` Demo")
 st.caption(
     "One final demo endpoint. The separate `stages/` files show how this grows step by step."
 )
-
-
 
 with st.form("ask_form"):
     question = st.text_area(
