@@ -1,0 +1,10 @@
+fastapi[standard]
+httpx
+openai
+python-dotenv
+streamlit
+# fastapi 0.165 calls opentelemetry's get_logger() with positional args, which
+# opentelemetry-api 1.46 removed (GET /health -> 500). Keep OTel on 1.45.x until fixed.
+opentelemetry-api>=1.44.0,<1.46
+opentelemetry-sdk>=1.44.0,<1.46
+opentelemetry-exporter-otlp-proto-http>=1.44.0,<1.46

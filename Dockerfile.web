@@ -1,0 +1,20 @@
+#  Streamlit demo page image (demo_page.py)
+#
+# Build:  docker build -f Dockerfile.web -t week1-web .
+# Run:    docker run --rm -p 8501:8501 -e API_BASE_URL=http://host.docker.internal:8000 week1-web
+#
+# API_BASE_URL tells the page where the API lives.
+# Cloud Run sets PORT itself; locally it falls back to 8501.
+
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8501
+
+CMD ["sh", "-c", "streamlit run demo_page.py --server.address 0.0.0.0 --server.port ${PORT:-8501} --server.headless true"]
