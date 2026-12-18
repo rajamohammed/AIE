@@ -15,11 +15,11 @@ DEFAULT_API_BASE_URL = os.environ.get("API_BASE_URL", "https://aie-xiu3.onrender
 MODELS = ["gpt-4o-mini", "gpt-4o", "o3-mini"]
 
 
-def build_payload(question: str, model: str, force_bad: bool) -> dict:
+def build_payload(question: str, model: str, use_documents: bool) -> dict:
     return {
         "question": question,
         "model": model,
-        "force_bad": force_bad,
+        "use_documents": use_documents,
     }
 
 
@@ -91,29 +91,60 @@ def render_response_summary(data: dict | str) -> None:
     metric_cols[3].metric("Cost", f"${data.get('cost_usd', '-')}")
 
 
+def render_sources(data: dict | str) -> None:
+    if not isinstance(data, dict) or not data.get("used_documents"):
+        return
+
+    st.markdown("### Sources")
+    sources = data.get("sources", [])
+    if not sources:
+        st.info("No documents in the database yet. Upload some at /ingest-ui first.")
+        return
+
+    for source in sources:
+        title = (
+            f"[{source['n']}] {source['file_name']} · "
+            f"chunk {source['chunk_index']} · score {source['score']:.2f}"
+        )
+        with st.expander(title):
+            st.write(source["text"])
+
+
 st.set_page_config(page_title="Week 1 v2 /ask Demo", layout="centered")
-st.title("Week 1 v2: Minimal `/ask` Demo")
-st.caption(
-    "One final demo endpoint. The separate `stages/` files show how this grows step by step."
-)
+st.title("RAG and Internal Knownlege")
+
 
 with st.form("ask_form"):
     question = st.text_area(
         "Question",
-        "What is Retrieval-Augmented Generation in one sentence?",
+        "Ask about Project Mangement from PMP Book with the internal source turned on",
         height=100,
     )
     model = st.selectbox("Model", MODELS, index=0)
-    force_bad = st.checkbox(
-        "Force a bad first response to demo validation + retry",
-        value=False,
+    use_documents = st.checkbox(
+        "Respond from internal knowledge",
+        value=True,
+        help="On: answer only from your uploaded documents. Off: answer from the model's general knowledge.",
     )
     submitted = st.form_submit_button("Ask", type="primary")
 
-payload = build_payload(question, model, force_bad)
-base_url = st.sidebar.text_input("API base URL", "https://aie-xiu3.onrender.com")
-st.markdown("### Request")
-st.code(render_curl( base_url , payload), language="bash")
+payload = build_payload(question, model, use_documents)
+base_url = st.sidebar.text_input("API base URL", DEFAULT_API_BASE_URL)
+#st.markdown("### Request")
+#st.code(render_curl( base_url , payload), language="bash")
+
+ 
+if submitted:
+    with st.spinner("Calling /ask..."):
+        status, data = call_json("POST", f"{base_url.rstrip('/')}/ask", payload)
+    st.markdown("### Response")
+    st.markdown(f"**HTTP {status}**" if status else "**Request failed**")
+    render_response_summary(data)
+    render_sources(data)
+    render_attempts(data)
+    st.markdown("### Raw JSON")
+    st.json(data)
+
 
 col1, col2 = st.columns(2)
 with col1:
@@ -122,12 +153,3 @@ with col1:
         st.markdown(f"**HTTP {status}**" if status else "**Not connected**")
         st.json(data)
 
-if submitted:
-    with st.spinner("Calling /ask..."):
-        status, data = call_json("POST", f"{base_url.rstrip('/')}/ask", payload)
-    st.markdown("### Response")
-    st.markdown(f"**HTTP {status}**" if status else "**Request failed**")
-    render_response_summary(data)
-    render_attempts(data)
-    st.markdown("### Raw JSON")
-    st.json(data)
