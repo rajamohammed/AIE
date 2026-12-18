@@ -130,6 +130,12 @@ with st.form("ask_form"):
 
 payload = build_payload(question, model, use_documents)
 base_url = st.sidebar.text_input("API base URL", DEFAULT_API_BASE_URL)
+
+# Quick links built from the API address above, so they follow it (local or Render).
+api_root = base_url.rstrip("/")
+st.sidebar.markdown("### Links")
+st.sidebar.link_button("📄 Upload documents", f"{api_root}/ingest-ui", width="stretch")
+st.sidebar.link_button("🔧 API docs", f"{api_root}/docs", width="stretch")
 #st.markdown("### Request")
 #st.code(render_curl( base_url , payload), language="bash")
 

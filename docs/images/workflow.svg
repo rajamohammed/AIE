@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; rx: 8; }
+      .ui { fill: #ddf4ff; stroke: #54aeff; }
+      .store { fill: #fff8c5; stroke: #d4a72c; }
+      .ext { fill: #f6f8fa; stroke: #8c959f; stroke-dasharray: 5 3; }
+      .title { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .file { font-size: 12px; fill: #57606a; font-family: Menlo, Consolas, monospace; }
+      .lane { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .note { font-size: 12px; fill: #57606a; }
+      .line { stroke: #57606a; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1100" height="620" fill="#ffffff"/>
+
+  <!-- Lane 1: ingest -->
+  <text x="30" y="40" class="lane">1. Upload a document  (once per file)</text>
+  <text x="30" y="60" class="note">GET /ingest-ui  →  POST /ingest   ·   ingest_routes.py</text>
+
+  <rect x="30"  y="80" width="150" height="70" class="box ui"/>
+  <text x="105" y="110" text-anchor="middle" class="title">Upload page</text>
+  <text x="105" y="130" text-anchor="middle" class="file">/ingest-ui</text>
+
+  <rect x="210" y="80" width="150" height="70" class="box"/>
+  <text x="285" y="110" text-anchor="middle" class="title">Save &amp; validate</text>
+  <text x="285" y="130" text-anchor="middle" class="file">tmp/ · ≤10 MB</text>
+
+  <rect x="390" y="80" width="150" height="70" class="box"/>
+  <text x="465" y="110" text-anchor="middle" class="title">Read text</text>
+  <text x="465" y="130" text-anchor="middle" class="file">pdf · txt · docx</text>
+
+  <rect x="570" y="80" width="150" height="70" class="box"/>
+  <text x="645" y="110" text-anchor="middle" class="title">Split into chunks</text>
+  <text x="645" y="130" text-anchor="middle" class="file">~800 characters</text>
+
+  <rect x="750" y="80" width="150" height="70" class="box ext"/>
+  <text x="825" y="110" text-anchor="middle" class="title">Embed chunks</text>
+  <text x="825" y="130" text-anchor="middle" class="file">embedding.py</text>
+
+  <line x1="180" y1="115" x2="206" y2="115" class="line"/>
+  <line x1="360" y1="115" x2="386" y2="115" class="line"/>
+  <line x1="540" y1="115" x2="566" y2="115" class="line"/>
+  <line x1="720" y1="115" x2="746" y2="115" class="line"/>
+  <path d="M 900 115 H 990 V 236" class="line"/>
+  <text x="905" y="105" class="note">1536 numbers each</text>
+
+  <!-- Shared store -->
+  <rect x="900" y="240" width="180" height="110" class="box store"/>
+  <text x="990" y="272" text-anchor="middle" class="title">Chroma</text>
+  <text x="990" y="292" text-anchor="middle" class="file">vector_store.py</text>
+  <text x="990" y="314" text-anchor="middle" class="note">vectors + text + file name</text>
+  <text x="990" y="332" text-anchor="middle" class="note">saved in chroma/ (upsert)</text>
+
+  <!-- Lane 2: ask -->
+  <text x="30" y="225" class="lane">2. Ask a question</text>
+  <text x="30" y="245" class="note">Streamlit (demo_page.py)  →  POST /ask   ·   main.py</text>
+
+  <rect x="30" y="265" width="150" height="80" class="box ui"/>
+  <text x="105" y="295" text-anchor="middle" class="title">Ask page</text>
+  <text x="105" y="315" text-anchor="middle" class="file">demo_page.py</text>
+  <text x="105" y="333" text-anchor="middle" class="note">☑ Respond from internal</text>
+
+  <rect x="230" y="270" width="150" height="70" class="box"/>
+  <text x="305" y="300" text-anchor="middle" class="title">Switch on?</text>
+  <text x="305" y="320" text-anchor="middle" class="file">use_documents</text>
+  <line x1="180" y1="305" x2="226" y2="305" class="line"/>
+
+  <!-- documents ON path -->
+  <rect x="430" y="270" width="150" height="70" class="box ext"/>
+  <text x="505" y="300" text-anchor="middle" class="title">Embed question</text>
+  <text x="505" y="320" text-anchor="middle" class="file">embedding.py</text>
+  <line x1="380" y1="305" x2="426" y2="305" class="line"/>
+  <text x="392" y="296" class="note">yes</text>
+
+  <rect x="660" y="270" width="160" height="70" class="box"/>
+  <text x="740" y="300" text-anchor="middle" class="title">Search top 4</text>
+  <text x="740" y="320" text-anchor="middle" class="file">search()</text>
+  <line x1="580" y1="305" x2="656" y2="305" class="line"/>
+  <line x1="896" y1="300" x2="824" y2="300" class="line"/>
+  <text x="826" y="288" class="note">closest</text>
+
+  <rect x="660" y="390" width="160" height="80" class="box"/>
+  <text x="740" y="420" text-anchor="middle" class="title">Build prompt</text>
+  <text x="740" y="440" text-anchor="middle" class="file">rag.py</text>
+  <text x="740" y="458" text-anchor="middle" class="note">rules + [1]..[4] + question</text>
+  <line x1="740" y1="340" x2="740" y2="386" class="line"/>
+
+  <!-- documents OFF path -->
+  <path d="M 305 340 V 430 H 476" class="line"/>
+  <text x="312" y="372" class="note">no: question only</text>
+
+  <rect x="480" y="390" width="140" height="80" class="box ext"/>
+  <text x="550" y="420" text-anchor="middle" class="title">LLM</text>
+  <text x="550" y="440" text-anchor="middle" class="file">gpt-4o-mini</text>
+  <text x="550" y="458" text-anchor="middle" class="note">structured Answer</text>
+  <line x1="660" y1="430" x2="624" y2="430" class="line"/>
+
+  <rect x="30" y="510" width="590" height="80" class="box ui"/>
+  <text x="325" y="540" text-anchor="middle" class="title">Answer + Sources shown on the Ask page</text>
+  <text x="325" y="562" text-anchor="middle" class="note">answer · confidence · tokens · cost · latency · [1] file, chunk, score, text</text>
+  <line x1="550" y1="470" x2="550" y2="506" class="line"/>
+
+  <!-- legend -->
+  <rect x="680" y="525" width="16" height="16" class="box ui"/>   <text x="704" y="538" class="note">page you use</text>
+  <rect x="800" y="525" width="16" height="16" class="box ext"/>  <text x="824" y="538" class="note">OpenAI call</text>
+  <rect x="920" y="525" width="16" height="16" class="box store"/><text x="944" y="538" class="note">stored on disk</text>
+</svg>
